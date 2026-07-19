@@ -64,6 +64,9 @@
 
             card.className = 'release-card' + (index === 0 ? ' latest' : '');
             card.style.animationDelay = (0.06 * index) + 's';
+            var commitUrl = hash
+                ? 'https://github.com/plsmeow/ancient/commit/' + hash
+                : 'https://github.com/plsmeow/ancient/commits';
             card.innerHTML =
                 '<div class="release-info">' +
                     '<div class="release-header">' +
@@ -74,10 +77,16 @@
                     '</div>' +
                     (message ? '<div class="release-body">' + escapeHtml(firstLine(message)) + '</div>' : '') +
                 '</div>' +
-                '<a class="release-download" href="' + escapeHtml(downloadUrl) + '">' +
-                    '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14ZM7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z"/></svg>' +
-                    'скачать' +
-                '</a>';
+                '<div class="release-actions">' +
+                    '<a class="release-commit-btn" href="' + escapeHtml(commitUrl) + '" target="_blank" rel="noopener" title="открыть коммит">' +
+                        '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11.93 8.5a4.002 4.002 0 0 1-7.86 0H.75a.75.75 0 0 1 0-1.5h3.32a4.002 4.002 0 0 1 7.86 0h3.32a.75.75 0 0 1 0 1.5Zm-1.43-.75a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0Z"/></svg>' +
+                        '<span>коммит</span>' +
+                    '</a>' +
+                    '<a class="release-download" href="' + escapeHtml(downloadUrl) + '">' +
+                        '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14ZM7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z"/></svg>' +
+                        'скачать' +
+                    '</a>' +
+                '</div>';
 
             container.appendChild(card);
         });
