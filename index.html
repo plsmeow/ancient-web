@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#100e15">
-  <meta name="description" content="Ancient NextGen — бесплатный клиент с открытым кодом для Minecraft 26.4.1 на Fabric. Превью ClickGUI и установка.">
+  <meta name="description" content="Ancient — клиент с открытым исходным кодом для Minecraft 26.4.1 на Fabric. Загрузка, установка и предыдущие версии.">
   <title>Ancient Client — Minecraft 26.4.1</title>
   <script>
     history.scrollRestoration = 'manual'
@@ -13,7 +13,6 @@
     }
   </script>
   <link rel="stylesheet" href="style.css">
-  <script defer src="modules.js"></script>
   <script defer src="motion.js"></script>
   <script defer src="client.js"></script>
 </head>
@@ -29,8 +28,8 @@
     <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
   </svg>
   <div class="scenery" aria-hidden="true">
-    <div class="dusk"></div>
-    <div class="cave"></div>
+    <div class="sky"></div>
+    <div class="lake"></div>
     <div class="aurora"></div>
   </div>
   <header>
@@ -38,7 +37,6 @@
       <a class="brand" href="#top"><svg><use href="#logo"/></svg>Ancient</a>
       <nav aria-label="Разделы">
         <a href="#top" aria-current="location">Главная</a>
-        <a href="#client">Модули</a>
         <a href="#install">Установка</a>
         <a href="#versions">Версии</a>
       </nav>
@@ -56,17 +54,12 @@
         </div>
       </div>
     </section>
-    <section id="client" aria-label="Демонстрация ClickGUI">
-      <div class="wrap">
-        <div class="panels" lang="en"></div>
-      </div>
-    </section>
     <section class="wrap lower" id="install">
       <h2>Установка</h2>
       <ol>
         <li><h3>Подготовьте Minecraft</h3>Установите Java 25 и <a href="https://fabricmc.net/use/installer/">Fabric Loader</a> версии 0.20.1 или новее для Minecraft 26.4.1.</li>
         <li><h3>Добавьте зависимости</h3>Скачайте <a href="https://modrinth.com/mod/fabric-api/versions?g=26.4.1&amp;l=fabric">Fabric API 0.170.0+26.4.1</a> и <a href="https://modrinth.com/mod/fabric-language-kotlin/version/1.14.2+kotlin.2.4.21">Fabric Language Kotlin 1.14.2+kotlin.2.4.21</a> в папку <code>mods</code> профиля игры.</li>
-        <li><h3>Запустите Ancient</h3>Положите <a href="https://github.com/plsmeow/ancient/releases">JAR клиента</a> в ту же папку. Запустите профиль Fabric и нажмите <kbd>Right Shift</kbd>, чтобы открыть ClickGUI.</li>
+        <li><h3>Запустите Ancient</h3>Положите <a href="https://github.com/plsmeow/ancient/releases">JAR клиента</a> в ту же папку. Запустите профиль Fabric. В игре нажмите <kbd>Right Shift</kbd>, чтобы открыть настройки клиента.</li>
       </ol>
       <details>
         <summary>Сборка из исходников</summary>
