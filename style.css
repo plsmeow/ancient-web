@@ -39,9 +39,10 @@ footer a:hover {color:var(--accent)}
 .button:hover {background:#433c50; transform:translateY(-2px)}
 .github {padding:0 17px; font-size:15px}
 .small {width:16px; height:16px}
-.scenery {position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none}
+.scenery {--sky-position:73% 40%; position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none}
 .scenery>div {position:absolute; inset:0; background-size:cover; background-position:center}
-.scenery .sky {background-image:url(sky.webp); background-position:73% 40%}
+.scenery .sky {background-image:url(sky.webp); background-position:var(--sky-position)}
+.scenery .clouds {display:none; background-image:url(clouds.webp); background-position:var(--sky-position)}
 .scenery .lake {background-image:linear-gradient(#090c2144,#11112842),url(lake.webp); opacity:var(--first,0)}
 .scenery .aurora {background-image:linear-gradient(#0d0a1959,#0d0a198c),url(aurora.webp); opacity:var(--second,0)}
 .hero {display:grid; min-height:100svh}
@@ -91,7 +92,8 @@ footer .brand {margin-right:auto; color:white}
   .github .small {display:none}
   nav {flex:1; justify-content:space-evenly; gap:0; font-size:clamp(12px,3.55vw,14px); padding:4px}
   nav a {padding:8px 1.5vw}
-  .scenery .sky {background-image:linear-gradient(0deg,#070919e6,#090d26a6 42%,transparent 67%),url(sky.webp); background-position:75% center}
+  .scenery {--sky-position:75% center}
+  .scenery .sky {background-image:linear-gradient(0deg,#070919e6,#090d26a6 42%,transparent 67%),url(sky.webp)}
   .cover {padding:clamp(230px,47svh,520px) 0 96px}
   h1 {font-size:13vw; margin:18px 0}
   .hero p {font-size:17px; max-width:440px}
@@ -130,25 +132,15 @@ footer .brand {margin-right:auto; color:white}
 }
 @media(prefers-reduced-motion:no-preference){
   .scenery>div {inset:-6% 0}
-  .scenery .sky {animation:focus-landscape .95s cubic-bezier(.16,1,.3,1) backwards; transform:translateY(calc(-5% * var(--first,0)))}
+  .scenery .sky,.scenery .clouds {animation:focus-landscape .95s cubic-bezier(.16,1,.3,1) backwards; transform:translateY(calc(-105% * var(--first,0)))}
   .sky::after {content:''; position:absolute; top:19%; left:68%; width:clamp(68px,10vw,170px); height:2px; rotate:-26.56deg; background:linear-gradient(90deg,#fff,#bcd4ff66 14%,transparent); animation:meteor 9s -5s ease-in infinite}
   .cover {translate:0 calc(16svh * var(--first,0))}
   .scenery .lake {
-    transform:translateY(calc(5% * (1 - var(--first,0) - var(--second,0))));
-    opacity:1;
-    mask-image:linear-gradient(transparent calc(105% - 155% * var(--first,0)),black calc(150% - 155% * var(--first,0)));
+    --cloud-edge:calc(var(--cloud-origin) - 105% * var(--first,0));
+    opacity:min(1,calc(8 * var(--first,0)));
+    mask-image:linear-gradient(transparent calc(var(--cloud-edge) - 3%),black calc(var(--cloud-edge) + 10%));
   }
-  .scenery::after {
-    content:'';
-    position:absolute;
-    inset:-15% -12%;
-    background:linear-gradient(#758ad4,#343869) center/cover, url(mist.webp) center/100% 100% no-repeat;
-    background-blend-mode:multiply;
-    mix-blend-mode:screen;
-    mask-image:linear-gradient(transparent 18%,black 55%,transparent 95%);
-    opacity:calc(3.2 * var(--first,0) * (1 - var(--first,0)));
-    transform:translate(calc(6% - 12% * var(--first,0)),calc(48% - 110% * var(--first,0)));
-  }
+  .scenery .clouds {display:block; opacity:calc(1 - var(--first,0)); mask-image:linear-gradient(black 85%,transparent 100%)}
   .scenery .aurora {transform:translateY(calc(5% * (1 - var(--second,0))))}
   .scenery {transition:filter .32s ease-out}
   .scrolling .scenery {

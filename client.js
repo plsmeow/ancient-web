@@ -31,6 +31,18 @@ function updatePage() {
   }
 }
 
+function positionClouds() {
+  const sky = scenery.querySelector('.sky')
+  const imageHeight = Math.max(sky.clientHeight, sky.clientWidth * 941 / 1672)
+  const position = parseFloat(getComputedStyle(sky).backgroundPositionY) / 100
+  const horizon = (sky.clientHeight - imageHeight) * position + imageHeight * .82
+  scenery.style.setProperty('--cloud-origin', `${horizon}px`)
+}
+
+new ResizeObserver(positionClouds).observe(scenery)
+reducedMotion.addEventListener('change', positionClouds)
+positionClouds()
+
 function positionTab() {
   const activeTab = navigation.querySelector('[aria-current]')
   navigation.style.setProperty('--tab-left', `${activeTab.offsetLeft}px`)
